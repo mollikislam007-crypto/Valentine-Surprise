@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Noushin 💕</title>
+    <meta charset="UTF-8">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&family=Dancing+Script&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ffc1c1, #ff9999);
+            font-family: 'Roboto', sans-serif;
+            text-align: center;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        body.dark {
+            background: linear-gradient(135deg, #1a0000, #330000);
+        }
+
+        #typingName {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+        }
+
+        #typingQuestion {
+            font-size: 26px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            margin: 15px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: none;
+        }
+
+        #yes {
+            background: white;
+            color: #d40000;
+            font-weight: bold;
+        }
+
+        #yes:hover {
+            transform: scale(1.2);
+        }
+
+        #no {
+            background: #ff9999;
+            color: black;
+            position: absolute;
+            font-size: 18px;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 36px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            color: white;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s ease-out;
+            z-index: 5;
+        }
+
+        #message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .emoji {
+            position: absolute;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="typingName"></div>
+<div id="typingQuestion"></div>
+
+<button id="yes">Yes 💕</button>
+<button id="no">No 😢</button>
+
+<div id="message"></div>
+
+<div class="signature">YUSUF 💌</div>
+
+<!-- Pre-cut audio starting at 2:55 -->
+<audio id="loveSong" src="love.mp3"></audio>
+
+<script>
+const nameText = "Noushin Tabassum Taheri Saba 💖";
+const questionText = "Will you go on a date with me on Valentine's Day? 🌹";
+
+let nameIndex = 0;
+let questionIndex = 0;
+
+const nameEl = document.getElementById("typingName");
+const questionEl = document.getElementById("typingQuestion");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const messageEl = document.getElementById("message");
+const song = document.getElementById("loveSong");
+
+// Typing effect
+function typeName() {
+    if (nameIndex < nameText.length) {
+        nameEl.innerHTML += nameText.charAt(nameIndex);
+        nameIndex++;
+        setTimeout(typeName, 100);
+    } else {
+        setTimeout(typeQuestion, 500);
+    }
+}
+
+function typeQuestion() {
+    if (questionIndex < questionText.length) {
+        questionEl.innerHTML += questionText.charAt(questionIndex);
+        questionIndex++;
+        setTimeout(typeQuestion, 50);
+    } else {
+        yesBtn.style.display = "inline-block";
+        noBtn.style.display = "inline-block";
+    }
+}
+
+typeName();
+
+// YES click
+yesBtn.addEventListener("click", () => {
+    document.body.classList.add("dark");
+
+    // Dramatic YES message
+    messageEl.innerHTML = "OF COURSE YOU WILL SAY YES, I'M THE LOVE OF YOUR LIFE ❤️";
+    setTimeout(() => messageEl.classList.add("show"), 50);
+
+    emojiRain();
+
+    // Play pre-cut song (must start at 2:55 already)
+    song.play().catch(() => {
+        alert("Please interact with the page to enable audio playback!");
+    });
+});
+
+// NO hover
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Emoji rain
+function emojiRain() {
+    const emojis = ["❤️","💕","💖","😍","🥰","✨"];
+    for (let i = 0; i < 200; i++) {
+        setTimeout(() => {
+            const e = document.createElement("div");
+            e.className = "emoji";
+            e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * window.innerWidth + "px";
+            e.style.fontSize = (20 + Math.random() * 30) + "px";
+            e.style.animationDuration = (3 + Math.random() * 2) + "s";
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }, i * 20);
+    }
+}
+</script>
+
+</body>
+</html>
